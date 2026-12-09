@@ -108,6 +108,7 @@ const config = {
             label: 'GitHub',
             position: 'right',
           },
+          {to: '/sobre',label:'Sobre',position:'left'},
         ],
       },
       footer: {

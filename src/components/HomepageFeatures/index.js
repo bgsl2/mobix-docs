@@ -4,32 +4,32 @@ import styles from './styles.module.css';
 
 const FeatureList = [
   {
-    title: 'Easy to Use',
+    title: 'Fácil para Empresa!',
     Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
     description: (
       <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
+        Mobix gere rotas para as empresas de transporte, em tempo real.
+        Para sistemas que não podem parar.
       </>
     ),
   },
   {
-    title: 'Focus on What Matters',
+    title: 'Fácil para o cliente!',
     Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
     description: (
       <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
+        Mobix tem sistema de bilhetagem, recarga, e emissão de cartão. 
+        Tudo que o cliente precisa em um lugar!
       </>
     ),
   },
   {
-    title: 'Powered by React',
+    title: 'Eu vejo você!',
     Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
     description: (
       <>
-        Extend or customize your website layout by reusing React. Docusaurus can
-        be extended while reusing the same header and footer.
+        Mobnix tem módulo de informação dinâmica, com acesso a GPS dos transporte
+        e com número de emergência.
       </>
     ),
   },

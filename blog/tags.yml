@@ -1,3 +1,8 @@
+lancamento:
+  label: laçamento 
+  permalink: /lancamento
+  description: Novas Versões do Sistema
+
 facebook:
   label: Facebook
   permalink: /facebook
