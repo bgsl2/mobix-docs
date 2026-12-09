@@ -1,47 +1,25 @@
 ---
 sidebar_position: 1
+sidebar_label: Visão geral
+title: Mobix — Sistema de Gestão de Transporte Urbano
+description: Visão geral do Mobix, sistema de gestão de frota, bilhetagem eletrônica e monitoramento em tempo real.
 ---
 
-# Olá, Docusaurus!
+# Mobix
 
-Let's discover **Docusaurus in less than 5 minutes**.
+![Logo do sistema Mobix](/img/logo-horizontal.png)
 
-## Getting Started
+O **Mobix** é um sistema de gestão de transporte público urbano desenvolvido em **Java 17**, **Spring Boot 3** e **PostgreSQL 15** (via JDBC puro), que unifica o controle operacional da frota, a bilhetagem eletrônica polimórfica e o monitoramento em tempo real em uma única plataforma.
 
-Get started by **creating a new site**.
+## Domínios do sistema
 
-Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new)**.
+| Domínio | Responsabilidade |
+| --- | --- |
+| **Gestão Operacional de Frota e Rotas** | Cadastro, atualização, exclusão e consulta de veículos e linhas, com controle de duplicidade por placa e ativação de viagens (`EM_CURSO`). |
+| **Bilhetagem Eletrônica Inteligente** | Emissão, recarga, consulta e validação de embarque com cálculo polimórfico de tarifa por perfil (`CartaoComum`, `CartaoEstudante` e `CartaoIdoso`). |
+| **Módulo de Informação Dinâmica** | Recebimento de telemetria GPS de bordo e exibição de painel informativo estilo aeroporto com atualização automática das próximas partidas. |
 
-### What you'll need
+## Para quem é esta documentação
 
-- [Node.js](https://nodejs.org/en/download/) version 20.0 or above:
-  - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
-
-## Generate a new site
-
-Generate a new Docusaurus site using the **classic template**.
-
-The classic template will automatically be added to your project after you run the command:
-
-```bash
-npm init docusaurus@latest my-website classic
-```
-
-You can type this command into Command Prompt, Powershell, Terminal, or any other integrated terminal of your code editor.
-
-The command also installs all necessary dependencies you need to run Docusaurus.
-
-## Start your site
-
-Run the development server:
-
-```bash
-cd my-website
-npm run start
-```
-
-The `cd` command changes the directory you're working with. In order to work with your newly created Docusaurus site, you'll need to navigate the terminal there.
-
-The `npm run start` command builds your website locally and serves it through a development server, ready for you to view at http://localhost:3000/.
-
-Open `docs/intro.md` (this page) and edit some lines: the site **reloads automatically** and displays your changes.
+- **Usuários e operadores:** comece pela [Instalação](./guia-do-usuario/instalacao.mdx) para subir o banco PostgreSQL via Docker e, em seguida, consulte os [Primeiros Passos](./guia-do-usuario/primeiros-passos.md) para operar o menu interativo de 16 opções.
+- **Desenvolvedores:** explore a [Visão Geral da Arquitetura](./arquitetura/visao-geral.md), o [Modelo de Dados](./arquitetura/modelo-de-dados.md) e as [Regras de Negócio e Testes](./arquitetura/regras-e-testes.md).

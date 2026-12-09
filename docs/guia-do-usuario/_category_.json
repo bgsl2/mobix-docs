@@ -1,0 +1,8 @@
+{
+  "label": "Guia do Usuário",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Como instalar, configurar o banco de dados e operar o sistema Mobix no dia a dia."
+  }
+}

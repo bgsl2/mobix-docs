@@ -1,0 +1,89 @@
+---
+sidebar_position: 1
+title: Instalação
+description: Pré-requisitos e passo a passo para instalar e executar o Mobix no Windows ou Linux.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Instalação
+
+O **Mobix** é uma aplicação Java 17 com Spring Boot 3 que utiliza **PostgreSQL 15** em container Docker para persistência via JDBC puro. Siga os passos abaixo para preparar seu ambiente local.
+
+## Pré-requisitos
+
+Certifique-se de ter as seguintes ferramentas instaladas na sua máquina:
+
+| Ferramenta | Versão mínima | Finalidade |
+| --- | --- | --- |
+| **JDK (Java)** | 17 (LTS) | Compilação e execução da aplicação |
+| **Docker / Docker Compose** | 24+ | Execução do container PostgreSQL (`mobix-postgres`) |
+| **Apache Maven** | 3.9+ | Gerenciamento de dependências, build e testes |
+
+## 1. Subir o banco de dados PostgreSQL
+
+O arquivo `docker-compose.yml` na raiz do projeto `mobix` define o container `mobix-postgres` na porta `5432`, já configurado com o banco e as credenciais padrão:
+
+```yaml title="docker-compose.yml" {7-9}
+services:
+  database:
+    image: postgres:15-alpine
+    container_name: mobix-postgres
+    restart: always
+    environment:
+      - POSTGRES_DB=mobix
+      - POSTGRES_USER=mobix
+      - POSTGRES_PASSWORD=mobix
+    ports:
+      - "5432:5432"
+```
+
+:::warning[Atenção]
+O Docker Desktop (Windows) ou o serviço do Docker (Linux) precisa estar ativo antes de subir o container e executar o Mobix. Caso contrário, a aplicação lançará `PersistenciaException` ao tentar abrir conexão JDBC na porta `5432`.
+:::
+
+## 2. Criar as tabelas e compilar o projeto
+
+Escolha o seu sistema operacional abaixo para subir o banco, aplicar o script DDL ([entenda a estrutura das tabelas](../arquitetura/modelo-de-dados.md)) e executar a aplicação:
+
+<Tabs groupId="sistema-operacional">
+  <TabItem value="windows" label="Windows (PowerShell / CMD)" default>
+
+```powershell
+# 1. Subir o container PostgreSQL em segundo plano
+docker compose up -d
+
+# 2. Criar as 5 tabelas executando o script SQL no container
+cmd /c "docker exec -i mobix-postgres psql -U mobix -d mobix < src\main\resources\script.sql"
+
+# 3. Compilar e rodar os testes unitários
+mvn clean test
+
+# 4. Iniciar o sistema Mobix
+mvn spring-boot:run
+```
+
+  </TabItem>
+  <TabItem value="linux" label="Linux / macOS (Bash)">
+
+```bash
+# 1. Subir o container PostgreSQL em segundo plano
+docker compose up -d
+
+# 2. Criar as 5 tabelas executando o script SQL no container
+docker exec -i mobix-postgres psql -U mobix -d mobix < src/main/resources/script.sql
+
+# 3. Compilar e rodar os testes unitários
+mvn clean test
+
+# 4. Iniciar o sistema Mobix
+mvn spring-boot:run
+```
+
+  </TabItem>
+</Tabs>
+
+## Próximo passo
+
+Com o banco de dados ativo e a aplicação em execução, siga para os [Primeiros Passos](./primeiros-passos.md) para aprender a navegar pelo menu interativo de 16 opções.
